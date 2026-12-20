@@ -166,7 +166,7 @@ if st.button("CALCULATE", type="primary", use_container_width=True):
     st.write(f"Drum {drum_res['drum_od']} dia X {drum_res['drum_thk_mm']} thk X {drum_len} length")
     TG_cm=(drum_len+1200)/10
     st.subheader(f"Trolley Gauge TG={TG_cm:.0f}cm")
-    # ct_res=get_ct_wheel(swl_t=swl, wtrolley_t=wtrolley_t, n_ctw=n_ctw, ct_rail_name=ct_rail_name, duty=duty)
+    ct_res=get_ct_wheel(swl_t=swl, wtrolley_t=wtrolley_t, n_ctw=n_ctw, ct_rail_name=ct_rail_name, duty=duty)
     # st.subheader(f"--- CT WHEEL Rail={ct_rail_name} ---")
     # st.write(f"CT: Dmin={ct_res['dmin_mm']}mm -> Selected={ct_res['d_sel_mm']}mm Wt={ct_res['total_wt_kg']}Kg")
     st.subheader("--- DG BOX GIRDER ---")
@@ -210,7 +210,7 @@ if st.button("CALCULATE", type="primary", use_container_width=True):
     # else:
     #     st.success(f"CT Motor Power = {CTM['KW_Mech_kW']} kW per motor X 2 NOS @ {v_ctm} mpm (Total {CTM['KW_Total_kW']} kW)")
 
-    # st.divider()
+    st.divider()
     st.subheader("========== FINAL SUMMARY ==========")
     colA,colB,colC=st.columns(3)
     with colA:
