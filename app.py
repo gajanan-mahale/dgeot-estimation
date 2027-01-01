@@ -210,12 +210,14 @@ if st.button("CALCULATE", type="primary", use_container_width=True):
     # else:
     #     st.success(f"CT Motor Power = {CTM['KW_Mech_kW']} kW per motor X 2 NOS @ {v_ctm} mpm (Total {CTM['KW_Total_kW']} kW)")
 
-    st.divider()
+    # st.divider()
     st.subheader("========== FINAL SUMMARY ==========")
     colA,colB,colC=st.columns(3)
     with colA:
-        st.metric("Duty", duty)
-        st.metric("IMPACT / DF", f"{impact} / {duty_f}")
+        # st.metric("Duty", duty)
+        # st.metric("IMPACT / DF", f"{impact} / {duty_f}")
+        st.metric("CAPACITY", swl, "TON")
+        st.metric("SPAN", span ,"m")
         st.metric("Box Ht", f"{box_sol['H']:.1f} cm")
         st.metric("Wt of 1 girder", f"{Wg:.0f} kg")
         st.metric("EC Height", f"{ec_sol['H']:.1f} cm")
@@ -226,10 +228,12 @@ if st.button("CALCULATE", type="primary", use_container_width=True):
         st.metric("CT Wheel Dia", f"{ct_res['d_sel_mm']} mm")
         st.metric("CT Rail wt", f"{ct_rail_wt_total:.0f} kg")
     with colC:
+        st.metric("Duty", duty)
         st.metric("Wt of Crane", f"{Wcrane_final:.0f} kg ")
         st.metric("WHEEL BASE", f"{TG_cm/100+2:.2f} mtr")
-        st.metric("Ha ", f"{Ha:.3f} m")
+        st.metric("TRACK GAUGE", f"{TG_cm:.1f} mtr")
+        # st.metric("Ha ", f"{Ha:.3f} m")
         st.metric("Platform wt", f"{platform_wt:.0f} kg")
-        st.success(f"Pmax = {Pmax_kg:.0f} kg = {Pmax_kg/1000:.3f} Ton")
-
+        # st.success(f"Pmax = {Pmax_kg:.0f} kg = {Pmax_kg/1000:.3f} Ton")
+    st.success(f"Pmax = {Pmax_kg:.0f} kg = {Pmax_kg/1000:.3f} Ton")
     st.info(f"LT: {LTM['KW_Mech_kW']} kW x 2 | CT: {CTM['KW_Mech_kW']} kW x {n_ct_motors} @ Tamb {Tamb}C")
