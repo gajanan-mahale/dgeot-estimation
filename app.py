@@ -235,5 +235,5 @@ if st.button("CALCULATE", type="primary", use_container_width=True):
         # st.metric("Ha ", f"{Ha:.3f} m")
         st.metric("Platform wt", f"{platform_wt:.0f} kg")
         # st.success(f"MAX. STATIC WHEEL LOAD WITHOUT IMPACT=Pmax = {Pmax_kg:.0f} kg = {Pmax_kg/1000:.3f} Ton")
-    st.success(f"Pmax = {Pmax_kg:.0f} kg = {Pmax_kg/1000:.3f} Ton")
+    st.success(f"MAX. STATIC WHEEL LOAD WITHOUT IMPACT=Pmax = {Pmax_kg:.0f} kg = {Pmax_kg/1000:.3f} Ton")
     st.info(f"LT MOTOR POWER: {LTM['KW_Mech_kW']} kW x 2 NOS & CT MOTOR POWER: {CTM['KW_Mech_kW']} kW x {n_ct_motors} NOS")
