@@ -165,24 +165,24 @@ if st.button("CALCULATE", type="primary", use_container_width=True):
     st.subheader("--- MH DRUM ---")
     st.write(f"Drum {drum_res['drum_od']} dia X {drum_res['drum_thk_mm']} thk X {drum_len} length")
     TG_cm=(drum_len+1200)/10
-    st.subheader(f"Trolley Gauge TG={TG_cm:.0f}cm")
+    # st.subheader(f"Trolley Gauge TG={TG_cm:.0f}cm")
     ct_res=get_ct_wheel(swl_t=swl, wtrolley_t=wtrolley_t, n_ctw=n_ctw, ct_rail_name=ct_rail_name, duty=duty)
     # st.subheader(f"--- CT WHEEL Rail={ct_rail_name} ---")
     # st.write(f"CT: Dmin={ct_res['dmin_mm']}mm -> Selected={ct_res['d_sel_mm']}mm Wt={ct_res['total_wt_kg']}Kg")
-    st.subheader("--- DG BOX GIRDER ---")
+    # st.subheader("--- DG BOX GIRDER ---")
     box_sol=get_box_girder(SWL_T=swl, SPAN_M=span, duty=duty, IMPACT=impact, DF=duty_f)
     if not box_sol:
         st.error("No box girder solution")
         st.stop()
     Wg=box_sol['Wg']
-    st.write(f"Box Girder: H={box_sol['H']:.1f}cm Wt of 1 girder={Wg:.0f}Kg")
-    st.subheader("--- END CARRIAGE ---")
+    # st.write(f"Box Girder: H={box_sol['H']:.1f}cm Wt of 1 girder={Wg:.0f}Kg")
+    # st.subheader("--- END CARRIAGE ---")
     P=(swl*1000 + wtrolley_t*1000)/2
     ec_sol=get_end_carriage(SWL_T=swl, SPAN_M=span, Wg=Wg, P_override=P, WT_HOIST_override=wtrolley_t*1000, TG_cm=TG_cm, duty=duty, IMPACT=impact, DF=duty_f, rope_dia=final_dia, lift_m=lift, falls=falls, drum_length_mm=drum_len)
     if not ec_sol:
         st.error("No end carriage solution")
         st.stop()
-    st.write(f"End Car: H={ec_sol['H']:.1f} cm Wec 1 NO={ec_sol['Wec_one']:.0f}Kg 2 NOS={ec_sol['Wec_total']:.0f}Kg Wt of crane est={ec_sol['WCRANE']:.0f}Kg")
+    # st.write(f"End Car: H={ec_sol['H']:.1f} cm Wec 1 NO={ec_sol['Wec_one']:.0f}Kg 2 NOS={ec_sol['Wec_total']:.0f}Kg Wt of crane est={ec_sol['WCRANE']:.0f}Kg")
     Wcrane_est=ec_sol['WCRANE']
     # st.subheader(f"--- LT WHEEL Rail={lt_rail_name} ---")
     lt_res = get_lt_wheel(swl_t=swl, wcrane_t=Wcrane_est/1000, n_ltw=n_ltw, lt_rail_name=lt_rail_name, duty=duty, span_m=span, wtrolley_t=wtrolley_t, TG_cm=TG_cm)
